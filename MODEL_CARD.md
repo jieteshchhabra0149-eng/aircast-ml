@@ -30,3 +30,7 @@ The calibration interval misses its nominal coverage in the held-out test period
 - Investigate rolling calibration on a separate predeclared period; report coverage, interval width and the assumptions explicitly.
 
 No model checkpoint is included. The reproducible CLI retrains the artifacts from source.
+
+### Calibration-only diagnostic
+
+A separate, AI-assisted 28-day causal residual audit compared fixed and rolling intervals using Jan–Apr 2016 fit data and May–Aug 2016 audit data, with no evaluation of the original held-out test period. Rolling HGB 24h coverage was 91.73% overall but only 3.08% on observed PM2.5 ≥150 µg/m³ (130 samples). Width reduction is not evidence of safe extreme-event calibration. The rolling comparator is explicitly diagnostic and must not replace the existing model or be used for decisions. See the README and results/calibration_audit.json.

@@ -83,3 +83,23 @@ The measured test metrics are MAE, RMSE, R², high-concentration subset MAE, and
 ## Limitations
 
 One historical Beijing dataset, known sites, fixed chronological split, small CPU-scale neural networks, no live deployment or future weather forecast input. Results should not be generalized to India, other stations, recent conditions, clinical or health decisions. The project does not claim a state-of-the-art model. AI assistance was used to prepare and test this reference implementation. Review the code and conduct your own extensions before presenting it as personal work.
+
+### Calibration-period robustness audit (AI-assisted, 2026-12-25)
+
+Reproduce a strictly chronological comparison of fixed versus causal 28-day rolling residual intervals:
+
+```bash
+python -m aircast.calibration_audit --out results/calibration_audit.json
+python -m pytest tests/test_calibration_audit.py
+```
+
+The official UCI archive is hash-verified; the fixed residual estimate uses Jan–Apr 2016 and the audit uses May–Aug 2016 (5,543 fit, 5,608 audit samples; 44 boundary-crossing samples excluded from fixed fit and scoring). Rolling residuals only enter the history after their labels are available at the forecast origin; 100 observations are required, otherwise the fixed width is used. The existing Sep 2016–Feb 2017 held-out test results are unchanged and were not evaluated or tuned against.
+
+| Forecast | Fixed coverage | Rolling coverage | Fixed mean width | Rolling mean width | Fixed severe coverage | Rolling severe coverage |
+|---|---:|---:|---:|---:|---:|---:|
+| Persistence 6h | 95.52% | 91.62% | 117.36 | 95.77 | 65.16% | 58.06% |
+| Persistence 24h | 97.49% | 91.07% | 179.89 | 142.68 | 69.23% | 40.00% |
+| Boosting 6h | 97.16% | 92.01% | 122.68 | 89.79 | 43.87% | 27.10% |
+| Boosting 24h | 98.57% | 91.73% | 161.43 | 121.12 | 42.31% | 3.08% |
+
+Widths in µg/m³. Severe subgroup: observed PM2.5 ≥150 µg/m³ (155 6h and 130 24h samples). The exploratory rolling comparator improves aggregate width and proximity to nominal 90% coverage, but severely undercovers high-pollution events; **do not deploy it or interpret this as improved held-out performance**. It assumes timely observations across stations and is not a calibrated health warning. See [full measured metrics](results/calibration_audit.json).
