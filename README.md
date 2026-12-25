@@ -134,3 +134,17 @@ All values are µg/m³; negative differences favor HGB. The historical 2015 rang
 | Calibration audit 2016 | 24h | 130 | 108.70 | 120.13 |
 
 The data archive is SHA-256 verified. The [recorded diagnostic report](results/temporal_audit.json) includes 240 actual group MAE rows with sample counts, eight paired bootstrap comparisons, and the software environment; [eight dedicated tests](results/temporal_audit_tests.txt) cover reproducibility, calendar gaps, pairing, invalid input, baseline identity, severity/month grouping, and diagnostic split isolation. No model is reselected and no parameter is tuned from these diagnostics. These findings motivate independent extreme-event evaluation and retain the persistence comparator rather than suggest deployment.
+
+
+### Input-integrity regression check (AI-assisted)
+
+The common preprocessing entry point now rejects duplicate, off-hour or timezone-aware timestamps, missing/duplicate required columns and non-real-numeric readings with explicit errors. Absent hourly rows remain supported and are treated as missing. Positive and negative infinity are treated as missing before any imputation or scaling; negative pollutant readings remain invalid targets. The audit records infinity and negative-pollutant counts separately from missing counts.
+
+Before this fix, one corrupted infinite temperature reading could poison scaling and end in an unexplained assertion failure. In a synthetic 11-hour fault, the corrected pipeline matches the equivalent explicitly-missing input exactly, including valid label selection. On the hash-verified UCI data, all 368,640 station-hours before the test boundary, training target statistics, and all train/validation/calibration sample labels and origins match the predecessor exactly (39,236 / 8,417 / 11,195 samples). The actual final test period was replaced with constant placeholder readings before this comparison; no held-out model scores were recomputed. No infinities or negative pollutant readings were detected in the historical pre-test data. This is a data-integrity improvement, not a forecast accuracy claim.
+
+```bash
+python -m unittest discover -s tests -p test_input_integrity.py -v
+python -m aircast.input_integrity_check
+```
+
+The second command verifies the archive SHA-256 and checks exact pre-test parity against the preceding review's preprocessing implementation (requires a Git clone containing commit `405e159fee2ebb06f04c1b2b805076b0ee870285`). It downloads the source archive into memory and stores no raw data. See [recorded verification](results/input_integrity_check.txt).
