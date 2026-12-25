@@ -90,10 +90,10 @@ Reproduce a strictly chronological comparison of fixed versus causal 28-day roll
 
 ```bash
 python -m aircast.calibration_audit --out results/calibration_audit.json
-python -m pytest tests/test_calibration_audit.py
+python -m unittest discover -s tests -p test_calibration_audit.py -v
 ```
 
-The official UCI archive is hash-verified; the fixed residual estimate uses Jan–Apr 2016 and the audit uses May–Aug 2016 (5,543 fit, 5,608 audit samples; 44 boundary-crossing samples excluded from fixed fit and scoring). Rolling residuals only enter the history after their labels are available at the forecast origin; 100 observations are required, otherwise the fixed width is used. The existing Sep 2016–Feb 2017 held-out test results are unchanged and were not evaluated or tuned against.
+The five calibration-audit regression tests use the same standard-library unittest discovery as GitHub Actions, with no pytest dependency. They cover finite-sample rank, realized-label timing, leakage, fallback/history window and shared forecast origins. The official UCI archive is hash-verified; the fixed residual estimate uses Jan–Apr 2016 and the audit uses May–Aug 2016 (5,543 fit, 5,608 audit samples; 44 boundary-crossing samples excluded from fixed fit and scoring). Rolling residuals only enter the history after their labels are available at the forecast origin; 100 observations are required, otherwise the fixed width is used. The existing Sep 2016–Feb 2017 held-out test results are unchanged and were not evaluated or tuned against.
 
 | Forecast | Fixed coverage | Rolling coverage | Fixed mean width | Rolling mean width | Fixed severe coverage | Rolling severe coverage |
 |---|---:|---:|---:|---:|---:|---:|
