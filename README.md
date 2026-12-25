@@ -91,7 +91,10 @@ Reproduce a strictly chronological comparison of fixed versus causal 28-day roll
 ```bash
 python -m aircast.calibration_audit --out results/calibration_audit.json
 python -m unittest discover -s tests -p test_calibration_audit.py -v
+python -m unittest discover -s tests -p test_diagnostic_isolation.py -v
 ```
+
+Both calibration and temporal audit entry points now prepare only the historical grid before September 2016 (`include_test=False`). The preprocessing function works with valid pre-test-only frames, and the audit entry points do not construct final-test features or labels. The CLI still verifies and parses the complete official archive, so this is preprocessing isolation, not a claim that the archive never contains final-test rows. The benchmark still uses all four chronological splits. An empty required split raises a descriptive error instead of a bare assertion.
 
 The five calibration-audit regression tests use the same standard-library unittest discovery as GitHub Actions, with no pytest dependency. They cover finite-sample rank, realized-label timing, leakage, fallback/history window and shared forecast origins. The official UCI archive is hash-verified; the fixed residual estimate uses Jan–Apr 2016 and the audit uses May–Aug 2016 (5,543 fit, 5,608 audit samples; 44 boundary-crossing samples excluded from fixed fit and scoring). Rolling residuals only enter the history after their labels are available at the forecast origin; 100 observations are required, otherwise the fixed width is used. The existing Sep 2016–Feb 2017 held-out test results are unchanged and were not evaluated or tuned against.
 

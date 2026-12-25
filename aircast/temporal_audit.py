@@ -127,7 +127,7 @@ def run(archive=None):
             blob = response.read()
     if hashlib.sha256(blob).hexdigest() != DATA_SHA256:
         raise ValueError("UCI archive hash mismatch")
-    d = prepare(read_stations(io.BytesIO(blob)), stride=6)
+    d = prepare(read_stations(io.BytesIO(blob)), stride=6, include_test=False)
     splits = diagnostic_splits(d)
     with threadpool_limits(limits=2):
         train = d.samples["train"]

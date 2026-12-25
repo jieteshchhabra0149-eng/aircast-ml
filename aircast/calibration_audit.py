@@ -105,7 +105,7 @@ def run(archive=None):
             blob = response.read()
     if hashlib.sha256(blob).hexdigest() != DATA_SHA256:
         raise ValueError("UCI archive hash mismatch")
-    d = prepare(read_stations(io.BytesIO(blob)), stride=6)
+    d = prepare(read_stations(io.BytesIO(blob)), stride=6, include_test=False)
     s = d.samples["calibration"]
     cut = d.timestamps.searchsorted("2016-05-01")
     fit = s.origins + max(HORIZONS) < cut

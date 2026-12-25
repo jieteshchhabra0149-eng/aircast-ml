@@ -95,10 +95,14 @@ class Dataset:
         return np.maximum(np.expm1(np.clip(y * self.target_std + self.target_mean, 0, 10)), 0)
 
 
-def prepare(frames: dict[str,pd.DataFrame], stride: int = 6, lookback: int = LOOKBACK) -> Dataset:
+def prepare(frames: dict[str,pd.DataFrame], stride: int = 6, lookback: int = LOOKBACK,
+            *, include_test: bool = True) -> Dataset:
     """Fit fallback medians, scale features and normalize targets on training only.
     Forward-fill *past* measurements at most 6 hours; never backfill/center.
     Labels must be observed at both horizons and stay in the same time split.
+    For pre-test diagnostics, include_test=False excludes the final period
+    before feature/label construction and does not require final test rows.
+    The benchmark retains the full chronological split by default.
     """
     if stride < 1 or lookback < 48:
         raise ValueError("stride must be positive and lookback >= 48")
@@ -125,7 +129,11 @@ def prepare(frames: dict[str,pd.DataFrame], stride: int = 6, lookback: int = LOO
                    not pd.api.types.is_bool_dtype(frame[c]) for c in COLUMNS):
             raise ValueError(f"{name}: required features must be real numeric readings")
     names = sorted(frames)
-    dates = pd.date_range("2013-03-01", "2017-02-28 23:00", freq="h")
+    boundaries = {name: bounds for name, bounds in BOUNDARIES.items()
+                  if include_test or name != "test"}
+    first = pd.Timestamp(BOUNDARIES["train"][0])
+    last = pd.Timestamp(list(boundaries.values())[-1][1]) - pd.Timedelta(hours=1)
+    dates = pd.date_range(first, last, freq="h")
     raw = np.stack([frames[n].reindex(dates)[COLUMNS].to_numpy(dtype=np.float32) for n in names])
     # Treat both infinities as missing; never propagate them to training statistics.
     infinite = np.isinf(raw)
@@ -152,7 +160,7 @@ def prepare(frames: dict[str,pd.DataFrame], stride: int = 6, lookback: int = LOO
     site = np.broadcast_to(np.eye(len(names),dtype=np.float32)[:,None,:], (len(names),len(dates),len(names)))
     x = np.concatenate([normalized, np.isnan(raw).astype(np.float32), cal, site],axis=-1).astype(np.float32)
     samples = {}
-    for key,(start,end) in BOUNDARIES.items():
+    for key,(start,end) in boundaries.items():
         lo = max(int(dates.searchsorted(start)),lookback-1)
         hi = int(dates.searchsorted(end)) - max(HORIZONS)
         # fixed-stride common sample pool, all models use exactly same origin
@@ -162,6 +170,9 @@ def prepare(frames: dict[str,pd.DataFrame], stride: int = 6, lookback: int = LOO
         y = target[sites[:,None],ticks[:,None]+np.asarray(HORIZONS)]
         ok = np.isfinite(y).all(axis=1)
         samples[key] = Samples(sites[ok],ticks[ok],y[ok].astype(np.float32))
+        if not len(samples[key]):
+            raise ValueError(f"no observed targets in {key} split; "
+                             "need both forecast horizons within the split")
     train_y = np.log1p(samples["train"].y)
     audit = {
         "raw_rows": int(np.prod(raw.shape[:2])), "sites": names,
@@ -171,15 +182,14 @@ def prepare(frames: dict[str,pd.DataFrame], stride: int = 6, lookback: int = LOO
         "raw_infinite_counts": {c:int(infinite[:,:,i].sum()) for i,c in enumerate(COLUMNS)},
         "raw_negative_pollution_counts": {c:int(negative[:,:,i].sum()) for i,c in enumerate(COLUMNS[:6])},
         "raw_missing_counts": {c:int(np.isnan(raw[:,:,i]).sum()) for i,c in enumerate(COLUMNS)},
-        "split_boundaries": {k:list(v) for k,v in BOUNDARIES.items()},
+        "split_boundaries": {k:list(v) for k,v in boundaries.items()},
         "sample_counts": {k:len(v) for k,v in samples.items()},
         "train_feature_fallback_medians": {c:float(median[i]) for i,c in enumerate(COLUMNS)},
     }
     if not np.isfinite(x).all():
         raise ValueError("nonfinite processed features; inspect input magnitudes")
     for name,s in samples.items():
-        assert len(s)>0
-        a,b=BOUNDARIES[name]
+        a,b=boundaries[name]
         assert (dates[s.origins] >= pd.Timestamp(a)).all()
         assert (dates[s.origins+max(HORIZONS)] < pd.Timestamp(b)).all()
     return Dataset(x,filled[:,:,0],dates,names,COLUMNS+[c+"_missing" for c in COLUMNS]+
