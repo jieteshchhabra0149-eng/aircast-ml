@@ -1,0 +1,18 @@
+test_chronological_split_and_observed_targets (test_data_and_metrics.TestForecastProtocol.test_chronological_split_and_observed_targets) ... ok
+test_conformal_rank_and_metrics (test_data_and_metrics.TestForecastProtocol.test_conformal_rank_and_metrics) ... ok
+test_future_mutation_cannot_change_past_inputs_or_scaler (test_data_and_metrics.TestForecastProtocol.test_future_mutation_cannot_change_past_inputs_or_scaler) ... ok
+test_target_transform_round_trip (test_data_and_metrics.TestForecastProtocol.test_target_transform_round_trip) ... ok
+test_windows_end_at_origin (test_data_and_metrics.TestForecastProtocol.test_windows_end_at_origin) ... ok
+test_causal_convolution_does_not_see_future_inputs (test_gru_model.GRUForecasterTest.test_causal_convolution_does_not_see_future_inputs) ... ok
+test_invalid_shapes (test_gru_model.GRUForecasterTest.test_invalid_shapes) ... ok
+test_shape_finite_predictions_and_gradients (test_gru_model.GRUForecasterTest.test_shape_finite_predictions_and_gradients) ... ok
+test_single_timestep (test_gru_model.GRUForecasterTest.test_single_timestep) ... ok
+test_forward_backward_and_size (test_transformer_model.TransformerModelTests.test_forward_backward_and_size) ... ok
+test_invalid_configuration_and_input (test_transformer_model.TransformerModelTests.test_invalid_configuration_and_input) ... ok
+test_left_padding_and_order (test_transformer_model.TransformerModelTests.test_left_padding_and_order) ... ok
+test_single_hour_history (test_transformer_model.TransformerModelTests.test_single_hour_history) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.328s
+
+OK

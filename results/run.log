@@ -1,0 +1,87 @@
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+sample counts: {'train': 39236, 'validation': 8417, 'calibration': 11195, 'test': 8275}
+ridge done
+gradient boosting done
+GRUForecaster {'epoch': 1, 'train_huber': 0.40782537752851117, 'validation_mean_mae': 43.59516525268555}
+GRUForecaster {'epoch': 2, 'train_huber': 0.3634264408746059, 'validation_mean_mae': 43.35528564453125}
+GRUForecaster {'epoch': 3, 'train_huber': 0.34801753834064664, 'validation_mean_mae': 44.34844207763672}
+GRUForecaster {'epoch': 4, 'train_huber': 0.3335579598772743, 'validation_mean_mae': 44.197086334228516}
+GRUForecaster {'epoch': 5, 'train_huber': 0.3171163199205308, 'validation_mean_mae': 43.277565002441406}
+GRUForecaster {'epoch': 6, 'train_huber': 0.30233971520123565, 'validation_mean_mae': 42.78972625732422}
+TransformerForecaster {'epoch': 1, 'train_huber': 0.4122399604245177, 'validation_mean_mae': 44.78048324584961}
+TransformerForecaster {'epoch': 2, 'train_huber': 0.3708313546458787, 'validation_mean_mae': 43.22637939453125}
+TransformerForecaster {'epoch': 3, 'train_huber': 0.35418760599085214, 'validation_mean_mae': 42.24860382080078}
+TransformerForecaster {'epoch': 4, 'train_huber': 0.3396020303723863, 'validation_mean_mae': 45.64506530761719}
+TransformerForecaster {'epoch': 5, 'train_huber': 0.3238623735554443, 'validation_mean_mae': 44.55193328857422}
+TransformerForecaster {'epoch': 6, 'train_huber': 0.31141006403018456, 'validation_mean_mae': 43.22719192504883}
+                 model  horizon_hours       mae       rmse        r2  empirical_interval_coverage
+           persistence              6 38.556736  65.950328  0.562703                     0.805076
+           persistence             24 72.848099 107.047398 -0.150557                     0.761692
+          seasonal_24h              6 72.337402 106.532918 -0.141065                     0.765680
+          seasonal_24h             24 72.848099 107.047398 -0.150557                     0.761692
+                 ridge              6 51.409847 123.421866 -0.531535                     0.772689
+                 ridge             24 85.740059 285.101517 -7.161214                     0.733535
+hist_gradient_boosting              6 38.899749  66.285068  0.558252                     0.788399
+hist_gradient_boosting             24 65.292541 100.544450 -0.015014                     0.754441
+  causal_gru_attention              6 40.231617  71.363154  0.487975                     0.798912
+  causal_gru_attention             24 67.137421 103.433596 -0.074185                     0.741873
+     patch_transformer              6 37.948330  65.192698  0.572692                     0.801208
+     patch_transformer             24 66.152687  98.984907  0.016230                     0.742477
+   validation_selected              6 38.899749  66.285068  0.558252                     0.788399
+   validation_selected             24 66.152694  98.984910  0.016230                     0.742477
