@@ -1,0 +1,13 @@
+test_calendar_day_gaps (test_temporal_audit.TemporalAuditTests.test_calendar_day_gaps) ... ok
+test_constant_paired_difference (test_temporal_audit.TemporalAuditTests.test_constant_paired_difference) ... ok
+test_group_summary_counts_and_labels (test_temporal_audit.TemporalAuditTests.test_group_summary_counts_and_labels) ... ok
+test_invalid_inputs_rejected (test_temporal_audit.TemporalAuditTests.test_invalid_inputs_rejected) ... ok
+test_order_invariance_and_seed (test_temporal_audit.TemporalAuditTests.test_order_invariance_and_seed) ... ok
+test_seasonal_equals_persistence_at_24h (test_temporal_audit.TemporalAuditTests.test_seasonal_equals_persistence_at_24h) ... ok
+test_short_block_rejected (test_temporal_audit.TemporalAuditTests.test_short_block_rejected) ... ok
+test_split_selection_does_not_access_test (test_temporal_audit.TemporalAuditTests.test_split_selection_does_not_access_test) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.012s
+
+OK

@@ -103,3 +103,34 @@ The official UCI archive is hash-verified; the fixed residual estimate uses Jan�
 | Boosting 24h | 98.57% | 91.73% | 161.43 | 121.12 | 42.31% | 3.08% |
 
 Widths in µg/m³. Severe subgroup: observed PM2.5 ≥150 µg/m³ (155 6h and 130 24h samples). The exploratory rolling comparator improves aggregate width and proximity to nominal 90% coverage, but severely undercovers high-pollution events; **do not deploy it or interpret this as improved held-out performance**. It assumes timely observations across stations and is not a calibrated health warning. See [full measured metrics](results/calibration_audit.json).
+
+### Temporal and station-level error diagnostic (AI-assisted)
+
+```bash
+python -m aircast.temporal_audit --out runs/temporal_audit.json
+python -m unittest discover -s tests -p test_temporal_audit.py -v
+```
+
+This separate, exploratory audit contrasts the two naive baselines and the original HGB configuration, training HGB only on the original training period. It evaluates 8,417 forecast samples from July–December 2015 (the original validation period) and 5,608 samples from May–August 2016 (the calibration-period audit). The original final held-out test (September 2016–February 2017) is **not evaluated again**. The diagnostic periods have already informed earlier experiments, so neither is a new independent final test.
+
+Paired point forecast MAE differences are computed as HGB minus persistence, retaining the exact same forecast origins, stations and horizons. One thousand seeded replicates resample contiguous seven-day blocks of forecast origin dates, retaining observations from all stations within each selected day. The 95% percentile ranges below are descriptive indicators of uncertainty with short-range serial and cross-site dependence, not formal guarantees across other dates or locations.
+
+| Diagnostic period | Horizon | MAE difference (HGB − persistence) | 95% block-bootstrap range |
+|---|---:|---:|---:|
+| Validation, Jul–Dec 2015 | 6h | +0.21 | [−2.62, +3.18] |
+| Validation, Jul–Dec 2015 | 24h | −2.92 | [−9.29, +5.44] |
+| Calibration audit, May–Aug 2016 | 6h | −2.91 | [−4.21, −2.15] |
+| Calibration audit, May–Aug 2016 | 24h | −7.53 | [−10.12, −4.59] |
+
+All values are µg/m³; negative differences favor HGB. The historical 2015 ranges include zero, whereas 2016 audit aggregate errors are lower for HGB by 12.9% (6h) and 20.9% (24h). The model beats persistence at all 12 stations during the 2016 audit, yet the advantage is not universal: in the 2015 validation period HGB performs worse at 6h in November and December and at 24h in November. The 24-hour seasonal baseline is exactly persistence at that horizon by construction (origin + 24 − 24); it is not an independent competing prediction there.
+
+**Severe-event diagnostic:** groups below are classified retrospectively by observed PM2.5 ≥150 µg/m³, not by information available at the forecast origin. HGB has larger severe-event MAE than persistence in all four slices despite better aggregate 2016 results.
+
+| Diagnostic period | Horizon | Severe samples | Persistence MAE | HGB MAE |
+|---|---:|---:|---:|---:|
+| Validation 2015 | 6h | 1,375 | 66.46 | 97.48 |
+| Validation 2015 | 24h | 1,379 | 108.49 | 187.68 |
+| Calibration audit 2016 | 6h | 155 | 64.05 | 86.35 |
+| Calibration audit 2016 | 24h | 130 | 108.70 | 120.13 |
+
+The data archive is SHA-256 verified. The [recorded diagnostic report](results/temporal_audit.json) includes 240 actual group MAE rows with sample counts, eight paired bootstrap comparisons, and the software environment; [eight dedicated tests](results/temporal_audit_tests.txt) cover reproducibility, calendar gaps, pairing, invalid input, baseline identity, severity/month grouping, and diagnostic split isolation. No model is reselected and no parameter is tuned from these diagnostics. These findings motivate independent extreme-event evaluation and retain the persistence comparator rather than suggest deployment.
