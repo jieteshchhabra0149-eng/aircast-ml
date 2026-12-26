@@ -63,7 +63,7 @@ python -m unittest discover -s tests -v
 python -m aircast.benchmark --out runs/benchmark --epochs 6 --stride 6 --threads 2
 ```
 
-The result folder contains metrics, station-level diagnostics, validation curves, split counts, environment versions, and a prediction example. The recorded results in `results/` are separate from reruns. The default CPU experiment uses every sixth eligible forecast origin.
+The result folder contains metrics, station-level diagnostics, validation curves, split counts, environment versions, and a prediction example. The recorded results in `results/` are separate from reruns. All three run commands require a fresh output path (a directory for the benchmark, a JSON file for each audit), reject existing files/directories/symlinks before loading the archive, and never overwrite prior results. For repeated experiments, use a different `--out` path; a failed benchmark may leave an incomplete run directory for inspection. The default CPU experiment uses every sixth eligible forecast origin.
 
 See [dataset attribution and preprocessing](DATASET.md).
 
@@ -89,7 +89,7 @@ One historical Beijing dataset, known sites, fixed chronological split, small CP
 Reproduce a strictly chronological comparison of fixed versus causal 28-day rolling residual intervals:
 
 ```bash
-python -m aircast.calibration_audit --out results/calibration_audit.json
+python -m aircast.calibration_audit --out runs/calibration_audit.json
 python -m unittest discover -s tests -p test_calibration_audit.py -v
 python -m unittest discover -s tests -p test_diagnostic_isolation.py -v
 ```

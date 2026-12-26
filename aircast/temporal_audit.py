@@ -16,6 +16,7 @@ from sklearn.ensemble import HistGradientBoostingRegressor
 from threadpoolctl import threadpool_limits
 
 from .calibration_audit import tabular_features
+from .output import require_new_path, write_new_report
 from .data import DATA_URL, DATA_SHA256, HORIZONS, Samples, prepare, read_stations
 
 SEVERE_PM25 = 150
@@ -178,10 +179,11 @@ def main():
     parser.add_argument("--archive", type=Path, default=None)
     parser.add_argument("--out", type=Path, default=None)
     args = parser.parse_args()
+    if args.out is not None:
+        require_new_path(args.out)
     payload = json.dumps(run(args.archive), indent=2, allow_nan=False) + "\n"
     if args.out:
-        args.out.parent.mkdir(parents=True, exist_ok=True)
-        args.out.write_text(payload)
+        write_new_report(args.out, payload)
     print(payload, end="")
 
 

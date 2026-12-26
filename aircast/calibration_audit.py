@@ -13,6 +13,7 @@ import pandas as pd
 from sklearn.ensemble import HistGradientBoostingRegressor
 from threadpoolctl import threadpool_limits
 
+from .output import require_new_path, write_new_report
 from .data import DATA_URL, DATA_SHA256, HORIZONS, prepare, read_stations
 
 
@@ -145,11 +146,12 @@ def main():
                         help="Local verified UCI archive; default fetch official archive into memory.")
     parser.add_argument("--out", type=Path, default=None, help="Optional JSON output path.")
     args = parser.parse_args()
+    if args.out is not None:
+        require_new_path(args.out)
     result = run(args.archive)
     payload = json.dumps(result, indent=2, allow_nan=False) + "\n"
     if args.out:
-        args.out.parent.mkdir(parents=True, exist_ok=True)
-        args.out.write_text(payload)
+        write_new_report(args.out, payload)
     print(payload, end="")
 
 
