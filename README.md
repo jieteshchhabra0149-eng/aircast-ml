@@ -63,7 +63,7 @@ python -m unittest discover -s tests -v
 python -m aircast.benchmark --out runs/benchmark --epochs 6 --stride 6 --threads 2
 ```
 
-The result folder contains metrics, station-level diagnostics, validation curves, split counts, environment versions, and a prediction example. The recorded results in `results/` are separate from reruns. The default CPU experiment uses every sixth eligible forecast origin.
+The result folder contains metrics, station-level diagnostics, validation curves, split counts, environment versions, and a prediction example. The recorded results in `results/` are separate from reruns. All three run commands require a fresh output path (a directory for the benchmark, a JSON file for each audit), reject existing files/directories/symlinks before loading the archive, and never overwrite prior results. For repeated experiments, use a different `--out` path; a failed benchmark may leave an incomplete run directory for inspection. The default CPU experiment uses every sixth eligible forecast origin.
 
 See [dataset attribution and preprocessing](DATASET.md).
 
@@ -83,3 +83,71 @@ The measured test metrics are MAE, RMSE, R², high-concentration subset MAE, and
 ## Limitations
 
 One historical Beijing dataset, known sites, fixed chronological split, small CPU-scale neural networks, no live deployment or future weather forecast input. Results should not be generalized to India, other stations, recent conditions, clinical or health decisions. The project does not claim a state-of-the-art model. AI assistance was used to prepare and test this reference implementation. Review the code and conduct your own extensions before presenting it as personal work.
+
+### Calibration-period robustness audit (AI-assisted, 2026-12-25)
+
+Reproduce a strictly chronological comparison of fixed versus causal 28-day rolling residual intervals:
+
+```bash
+python -m aircast.calibration_audit --out runs/calibration_audit.json
+python -m unittest discover -s tests -p test_calibration_audit.py -v
+python -m unittest discover -s tests -p test_diagnostic_isolation.py -v
+```
+
+Both calibration and temporal audit entry points now prepare only the historical grid before September 2016 (`include_test=False`). The preprocessing function works with valid pre-test-only frames, and the audit entry points do not construct final-test features or labels. The CLI still verifies and parses the complete official archive, so this is preprocessing isolation, not a claim that the archive never contains final-test rows. The benchmark still uses all four chronological splits. An empty required split raises a descriptive error instead of a bare assertion.
+
+The five calibration-audit regression tests use the same standard-library unittest discovery as GitHub Actions, with no pytest dependency. They cover finite-sample rank, realized-label timing, leakage, fallback/history window and shared forecast origins. The official UCI archive is hash-verified; the fixed residual estimate uses Jan–Apr 2016 and the audit uses May–Aug 2016 (5,543 fit, 5,608 audit samples; 44 boundary-crossing samples excluded from fixed fit and scoring). Rolling residuals only enter the history after their labels are available at the forecast origin; 100 observations are required, otherwise the fixed width is used. The existing Sep 2016–Feb 2017 held-out test results are unchanged and were not evaluated or tuned against.
+
+| Forecast | Fixed coverage | Rolling coverage | Fixed mean width | Rolling mean width | Fixed severe coverage | Rolling severe coverage |
+|---|---:|---:|---:|---:|---:|---:|
+| Persistence 6h | 95.52% | 91.62% | 117.36 | 95.77 | 65.16% | 58.06% |
+| Persistence 24h | 97.49% | 91.07% | 179.89 | 142.68 | 69.23% | 40.00% |
+| Boosting 6h | 97.16% | 92.01% | 122.68 | 89.79 | 43.87% | 27.10% |
+| Boosting 24h | 98.57% | 91.73% | 161.43 | 121.12 | 42.31% | 3.08% |
+
+Widths in µg/m³. Severe subgroup: observed PM2.5 ≥150 µg/m³ (155 6h and 130 24h samples). The exploratory rolling comparator improves aggregate width and proximity to nominal 90% coverage, but severely undercovers high-pollution events; **do not deploy it or interpret this as improved held-out performance**. It assumes timely observations across stations and is not a calibrated health warning. See [full measured metrics](results/calibration_audit.json).
+
+### Temporal and station-level error diagnostic (AI-assisted)
+
+```bash
+python -m aircast.temporal_audit --out runs/temporal_audit.json
+python -m unittest discover -s tests -p test_temporal_audit.py -v
+```
+
+This separate, exploratory audit contrasts the two naive baselines and the original HGB configuration, training HGB only on the original training period. It evaluates 8,417 forecast samples from July–December 2015 (the original validation period) and 5,608 samples from May–August 2016 (the calibration-period audit). The original final held-out test (September 2016–February 2017) is **not evaluated again**. The diagnostic periods have already informed earlier experiments, so neither is a new independent final test.
+
+Paired point forecast MAE differences are computed as HGB minus persistence, retaining the exact same forecast origins, stations and horizons. One thousand seeded replicates resample contiguous seven-day blocks of forecast origin dates, retaining observations from all stations within each selected day. The 95% percentile ranges below are descriptive indicators of uncertainty with short-range serial and cross-site dependence, not formal guarantees across other dates or locations.
+
+| Diagnostic period | Horizon | MAE difference (HGB − persistence) | 95% block-bootstrap range |
+|---|---:|---:|---:|
+| Validation, Jul–Dec 2015 | 6h | +0.21 | [−2.62, +3.18] |
+| Validation, Jul–Dec 2015 | 24h | −2.92 | [−9.29, +5.44] |
+| Calibration audit, May–Aug 2016 | 6h | −2.91 | [−4.21, −2.15] |
+| Calibration audit, May–Aug 2016 | 24h | −7.53 | [−10.12, −4.59] |
+
+All values are µg/m³; negative differences favor HGB. The historical 2015 ranges include zero, whereas 2016 audit aggregate errors are lower for HGB by 12.9% (6h) and 20.9% (24h). The model beats persistence at all 12 stations during the 2016 audit, yet the advantage is not universal: in the 2015 validation period HGB performs worse at 6h in November and December and at 24h in November. The 24-hour seasonal baseline is exactly persistence at that horizon by construction (origin + 24 − 24); it is not an independent competing prediction there.
+
+**Severe-event diagnostic:** groups below are classified retrospectively by observed PM2.5 ≥150 µg/m³, not by information available at the forecast origin. HGB has larger severe-event MAE than persistence in all four slices despite better aggregate 2016 results.
+
+| Diagnostic period | Horizon | Severe samples | Persistence MAE | HGB MAE |
+|---|---:|---:|---:|---:|
+| Validation 2015 | 6h | 1,375 | 66.46 | 97.48 |
+| Validation 2015 | 24h | 1,379 | 108.49 | 187.68 |
+| Calibration audit 2016 | 6h | 155 | 64.05 | 86.35 |
+| Calibration audit 2016 | 24h | 130 | 108.70 | 120.13 |
+
+The data archive is SHA-256 verified. The [recorded diagnostic report](results/temporal_audit.json) includes 240 actual group MAE rows with sample counts, eight paired bootstrap comparisons, and the software environment; [eight dedicated tests](results/temporal_audit_tests.txt) cover reproducibility, calendar gaps, pairing, invalid input, baseline identity, severity/month grouping, and diagnostic split isolation. No model is reselected and no parameter is tuned from these diagnostics. These findings motivate independent extreme-event evaluation and retain the persistence comparator rather than suggest deployment.
+
+
+### Input-integrity regression check (AI-assisted)
+
+The common preprocessing entry point now rejects duplicate, off-hour or timezone-aware timestamps, missing/duplicate required columns and non-real-numeric readings with explicit errors. Absent hourly rows remain supported and are treated as missing. Positive and negative infinity are treated as missing before any imputation or scaling; negative pollutant readings remain invalid targets. The audit records infinity and negative-pollutant counts separately from missing counts.
+
+Before this fix, one corrupted infinite temperature reading could poison scaling and end in an unexplained assertion failure. In a synthetic 11-hour fault, the corrected pipeline matches the equivalent explicitly-missing input exactly, including valid label selection. On the hash-verified UCI data, all 368,640 station-hours before the test boundary, training target statistics, and all train/validation/calibration sample labels and origins match the predecessor exactly (39,236 / 8,417 / 11,195 samples). The actual final test period was replaced with constant placeholder readings before this comparison; no held-out model scores were recomputed. No infinities or negative pollutant readings were detected in the historical pre-test data. This is a data-integrity improvement, not a forecast accuracy claim.
+
+```bash
+python -m unittest discover -s tests -p test_input_integrity.py -v
+python -m aircast.input_integrity_check
+```
+
+The second command verifies the archive SHA-256 and checks exact pre-test parity against the preceding review's preprocessing implementation (requires a Git clone containing commit `405e159fee2ebb06f04c1b2b805076b0ee870285`). It downloads the source archive into memory and stores no raw data. See [recorded verification](results/input_integrity_check.txt).

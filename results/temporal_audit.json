@@ -1,0 +1,2314 @@
+{
+  "data_sha256": "b04da438b2f331ac0ffd45aebdfec0d20d2367feb5f6948c4b1f7ce1191e33c4",
+  "scope": "diagnostic only; original held-out final test not evaluated",
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scikit_learn": "1.8.0"
+  },
+  "split_counts": {
+    "validation_2015": 8417,
+    "audit_2016": 5608
+  },
+  "split_origin_ranges": {
+    "validation_2015": [
+      "2015-07-01 00:00:00",
+      "2015-12-30 18:00:00"
+    ],
+    "audit_2016": [
+      "2016-05-01 00:00:00",
+      "2016-08-30 18:00:00"
+    ]
+  },
+  "model_training": "original training period only",
+  "stride_hours": 6,
+  "block_days": 7,
+  "bootstrap_replicates": 1000,
+  "bootstrap_seed": 42,
+  "severe_observed_pm25_threshold": 150,
+  "bootstrap": [
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "candidate": "seasonal_24h",
+      "reference": "persistence",
+      "delta_mae": 25.084709516454794,
+      "ci_95_percentile": [
+        16.091204652512026,
+        32.56398227049511
+      ],
+      "calendar_days": 183,
+      "reps_used": 1000,
+      "block_days": 7,
+      "seed": 42
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "candidate": "hist_gradient_boosting",
+      "reference": "persistence",
+      "delta_mae": 0.2103751361715431,
+      "ci_95_percentile": [
+        -2.61835932878682,
+        3.1806026549931206
+      ],
+      "calendar_days": 183,
+      "reps_used": 1000,
+      "block_days": 7,
+      "seed": 42
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "candidate": "seasonal_24h",
+      "reference": "persistence",
+      "delta_mae": 0.0,
+      "ci_95_percentile": [
+        0.0,
+        0.0
+      ],
+      "calendar_days": 183,
+      "reps_used": 1000,
+      "block_days": 7,
+      "seed": 42
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "candidate": "hist_gradient_boosting",
+      "reference": "persistence",
+      "delta_mae": -2.922365241152037,
+      "ci_95_percentile": [
+        -9.290777238845198,
+        5.439919739815524
+      ],
+      "calendar_days": 183,
+      "reps_used": 1000,
+      "block_days": 7,
+      "seed": 42
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "candidate": "seasonal_24h",
+      "reference": "persistence",
+      "delta_mae": 13.721825962910128,
+      "ci_95_percentile": [
+        10.22278986871395,
+        16.541432726163325
+      ],
+      "calendar_days": 122,
+      "reps_used": 1000,
+      "block_days": 7,
+      "seed": 42
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "candidate": "hist_gradient_boosting",
+      "reference": "persistence",
+      "delta_mae": -2.9107853624806275,
+      "ci_95_percentile": [
+        -4.211236605359876,
+        -2.154569537048525
+      ],
+      "calendar_days": 122,
+      "reps_used": 1000,
+      "block_days": 7,
+      "seed": 42
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "candidate": "seasonal_24h",
+      "reference": "persistence",
+      "delta_mae": 0.0,
+      "ci_95_percentile": [
+        0.0,
+        0.0
+      ],
+      "calendar_days": 122,
+      "reps_used": 1000,
+      "block_days": 7,
+      "seed": 42
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "candidate": "hist_gradient_boosting",
+      "reference": "persistence",
+      "delta_mae": -7.533178321235543,
+      "ci_95_percentile": [
+        -10.11854211738616,
+        -4.589199357171201
+      ],
+      "calendar_days": 122,
+      "reps_used": 1000,
+      "block_days": 7,
+      "seed": 42
+    }
+  ],
+  "group_metrics": [
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "all",
+      "name": "all",
+      "model": "persistence",
+      "n": 8417,
+      "mae": 31.534395217895508
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "all",
+      "name": "all",
+      "model": "seasonal_24h",
+      "n": 8417,
+      "mae": 56.619102478027344
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "all",
+      "name": "all",
+      "model": "hist_gradient_boosting",
+      "n": 8417,
+      "mae": 31.744769813610056
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "pm25",
+      "name": "severe_ge150",
+      "model": "persistence",
+      "n": 1375,
+      "mae": 66.45963287353516
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "pm25",
+      "name": "severe_ge150",
+      "model": "seasonal_24h",
+      "n": 1375,
+      "mae": 109.25672912597656
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "pm25",
+      "name": "severe_ge150",
+      "model": "hist_gradient_boosting",
+      "n": 1375,
+      "mae": 97.4834426016905
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "pm25",
+      "name": "below150",
+      "model": "persistence",
+      "n": 7042,
+      "mae": 24.714996337890625
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "pm25",
+      "name": "below150",
+      "model": "seasonal_24h",
+      "n": 7042,
+      "mae": 46.34123992919922
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "pm25",
+      "name": "below150",
+      "model": "hist_gradient_boosting",
+      "n": 7042,
+      "mae": 18.908831857970956
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Aotizhongxin",
+      "model": "persistence",
+      "n": 696,
+      "mae": 33.61637878417969
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Aotizhongxin",
+      "model": "seasonal_24h",
+      "n": 696,
+      "mae": 59.56609344482422
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Aotizhongxin",
+      "model": "hist_gradient_boosting",
+      "n": 696,
+      "mae": 33.891792383793295
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Changping",
+      "model": "persistence",
+      "n": 689,
+      "mae": 24.158201217651367
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Changping",
+      "model": "seasonal_24h",
+      "n": 689,
+      "mae": 46.75471878051758
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Changping",
+      "model": "hist_gradient_boosting",
+      "n": 689,
+      "mae": 24.474217135323677
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Dingling",
+      "model": "persistence",
+      "n": 707,
+      "mae": 23.623762130737305
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Dingling",
+      "model": "seasonal_24h",
+      "n": 707,
+      "mae": 45.63224792480469
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Dingling",
+      "model": "hist_gradient_boosting",
+      "n": 707,
+      "mae": 24.47715579685716
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Dongsi",
+      "model": "persistence",
+      "n": 716,
+      "mae": 35.89804458618164
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Dongsi",
+      "model": "seasonal_24h",
+      "n": 716,
+      "mae": 62.314247131347656
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Dongsi",
+      "model": "hist_gradient_boosting",
+      "n": 716,
+      "mae": 35.66292250063136
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Guanyuan",
+      "model": "persistence",
+      "n": 720,
+      "mae": 31.686111450195312
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Guanyuan",
+      "model": "seasonal_24h",
+      "n": 720,
+      "mae": 58.12638854980469
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Guanyuan",
+      "model": "hist_gradient_boosting",
+      "n": 720,
+      "mae": 32.39163775765497
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Gucheng",
+      "model": "persistence",
+      "n": 702,
+      "mae": 34.27492904663086
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Gucheng",
+      "model": "seasonal_24h",
+      "n": 702,
+      "mae": 61.490028381347656
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Gucheng",
+      "model": "hist_gradient_boosting",
+      "n": 702,
+      "mae": 35.43918724542238
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Huairou",
+      "model": "persistence",
+      "n": 699,
+      "mae": 25.828325271606445
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Huairou",
+      "model": "seasonal_24h",
+      "n": 699,
+      "mae": 48.27467727661133
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Huairou",
+      "model": "hist_gradient_boosting",
+      "n": 699,
+      "mae": 25.467208528745566
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Nongzhanguan",
+      "model": "persistence",
+      "n": 690,
+      "mae": 36.139129638671875
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Nongzhanguan",
+      "model": "seasonal_24h",
+      "n": 690,
+      "mae": 62.153621673583984
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Nongzhanguan",
+      "model": "hist_gradient_boosting",
+      "n": 690,
+      "mae": 35.08294027732002
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Shunyi",
+      "model": "persistence",
+      "n": 702,
+      "mae": 34.89601135253906
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Shunyi",
+      "model": "seasonal_24h",
+      "n": 702,
+      "mae": 59.25640869140625
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Shunyi",
+      "model": "hist_gradient_boosting",
+      "n": 702,
+      "mae": 32.24168745962192
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Tiantan",
+      "model": "persistence",
+      "n": 708,
+      "mae": 33.535308837890625
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Tiantan",
+      "model": "seasonal_24h",
+      "n": 708,
+      "mae": 56.86864471435547
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Tiantan",
+      "model": "hist_gradient_boosting",
+      "n": 708,
+      "mae": 33.45965258168779
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Wanliu",
+      "model": "persistence",
+      "n": 707,
+      "mae": 29.536067962646484
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Wanliu",
+      "model": "seasonal_24h",
+      "n": 707,
+      "mae": 56.943424224853516
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Wanliu",
+      "model": "hist_gradient_boosting",
+      "n": 707,
+      "mae": 31.112293500748986
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Wanshouxigong",
+      "model": "persistence",
+      "n": 681,
+      "mae": 35.22907638549805
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Wanshouxigong",
+      "model": "seasonal_24h",
+      "n": 681,
+      "mae": 62.033775329589844
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Wanshouxigong",
+      "model": "hist_gradient_boosting",
+      "n": 681,
+      "mae": 37.2624323681447
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "origin_month",
+      "name": "2015-07",
+      "model": "persistence",
+      "n": 1447,
+      "mae": 23.7449893951416
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "origin_month",
+      "name": "2015-07",
+      "model": "seasonal_24h",
+      "n": 1447,
+      "mae": 33.385623931884766
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "origin_month",
+      "name": "2015-07",
+      "model": "hist_gradient_boosting",
+      "n": 1447,
+      "mae": 21.22757157953181
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "origin_month",
+      "name": "2015-08",
+      "model": "persistence",
+      "n": 1440,
+      "mae": 20.529861450195312
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "origin_month",
+      "name": "2015-08",
+      "model": "seasonal_24h",
+      "n": 1440,
+      "mae": 31.98958396911621
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "origin_month",
+      "name": "2015-08",
+      "model": "hist_gradient_boosting",
+      "n": 1440,
+      "mae": 18.214786589686693
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "origin_month",
+      "name": "2015-09",
+      "model": "persistence",
+      "n": 1374,
+      "mae": 20.642648696899414
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "origin_month",
+      "name": "2015-09",
+      "model": "seasonal_24h",
+      "n": 1374,
+      "mae": 36.195777893066406
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "origin_month",
+      "name": "2015-09",
+      "model": "hist_gradient_boosting",
+      "n": 1374,
+      "mae": 17.0011365631185
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "origin_month",
+      "name": "2015-10",
+      "model": "persistence",
+      "n": 1391,
+      "mae": 24.61178970336914
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "origin_month",
+      "name": "2015-10",
+      "model": "seasonal_24h",
+      "n": 1391,
+      "mae": 48.10783767700195
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "origin_month",
+      "name": "2015-10",
+      "model": "hist_gradient_boosting",
+      "n": 1391,
+      "mae": 21.912472560596076
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "origin_month",
+      "name": "2015-11",
+      "model": "persistence",
+      "n": 1366,
+      "mae": 39.825767517089844
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "origin_month",
+      "name": "2015-11",
+      "model": "seasonal_24h",
+      "n": 1366,
+      "mae": 64.6961898803711
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "origin_month",
+      "name": "2015-11",
+      "model": "hist_gradient_boosting",
+      "n": 1366,
+      "mae": 46.449316257967155
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "origin_month",
+      "name": "2015-12",
+      "model": "persistence",
+      "n": 1399,
+      "mae": 60.40243148803711
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "origin_month",
+      "name": "2015-12",
+      "model": "seasonal_24h",
+      "n": 1399,
+      "mae": 126.63545227050781
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 6,
+      "group": "origin_month",
+      "name": "2015-12",
+      "model": "hist_gradient_boosting",
+      "n": 1399,
+      "mae": 66.44786403039843
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "all",
+      "name": "all",
+      "model": "persistence",
+      "n": 8417,
+      "mae": 56.96768569946289
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "all",
+      "name": "all",
+      "model": "seasonal_24h",
+      "n": 8417,
+      "mae": 56.96768569946289
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "all",
+      "name": "all",
+      "model": "hist_gradient_boosting",
+      "n": 8417,
+      "mae": 54.04531920698863
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "pm25",
+      "name": "severe_ge150",
+      "model": "persistence",
+      "n": 1379,
+      "mae": 108.49238586425781
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "pm25",
+      "name": "severe_ge150",
+      "model": "seasonal_24h",
+      "n": 1379,
+      "mae": 108.49238586425781
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "pm25",
+      "name": "severe_ge150",
+      "model": "hist_gradient_boosting",
+      "n": 1379,
+      "mae": 187.68193913470756
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "pm25",
+      "name": "below150",
+      "model": "persistence",
+      "n": 7038,
+      "mae": 46.87212371826172
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "pm25",
+      "name": "below150",
+      "model": "seasonal_24h",
+      "n": 7038,
+      "mae": 46.87212371826172
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "pm25",
+      "name": "below150",
+      "model": "hist_gradient_boosting",
+      "n": 7038,
+      "mae": 27.86104826633441
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Aotizhongxin",
+      "model": "persistence",
+      "n": 696,
+      "mae": 59.285919189453125
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Aotizhongxin",
+      "model": "seasonal_24h",
+      "n": 696,
+      "mae": 59.285919189453125
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Aotizhongxin",
+      "model": "hist_gradient_boosting",
+      "n": 696,
+      "mae": 57.67477388544282
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Changping",
+      "model": "persistence",
+      "n": 689,
+      "mae": 46.97822952270508
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Changping",
+      "model": "seasonal_24h",
+      "n": 689,
+      "mae": 46.97822952270508
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Changping",
+      "model": "hist_gradient_boosting",
+      "n": 689,
+      "mae": 42.508563558882045
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Dingling",
+      "model": "persistence",
+      "n": 707,
+      "mae": 48.48514938354492
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Dingling",
+      "model": "seasonal_24h",
+      "n": 707,
+      "mae": 48.48514938354492
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Dingling",
+      "model": "hist_gradient_boosting",
+      "n": 707,
+      "mae": 43.65113077170565
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Dongsi",
+      "model": "persistence",
+      "n": 716,
+      "mae": 62.540504455566406
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Dongsi",
+      "model": "seasonal_24h",
+      "n": 716,
+      "mae": 62.540504455566406
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Dongsi",
+      "model": "hist_gradient_boosting",
+      "n": 716,
+      "mae": 58.696677425189066
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Guanyuan",
+      "model": "persistence",
+      "n": 720,
+      "mae": 58.31805419921875
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Guanyuan",
+      "model": "seasonal_24h",
+      "n": 720,
+      "mae": 58.31805419921875
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Guanyuan",
+      "model": "hist_gradient_boosting",
+      "n": 720,
+      "mae": 55.51456402710416
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Gucheng",
+      "model": "persistence",
+      "n": 702,
+      "mae": 61.42022705078125
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Gucheng",
+      "model": "seasonal_24h",
+      "n": 702,
+      "mae": 61.42022705078125
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Gucheng",
+      "model": "hist_gradient_boosting",
+      "n": 702,
+      "mae": 59.078465065103465
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Huairou",
+      "model": "persistence",
+      "n": 699,
+      "mae": 49.855506896972656
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Huairou",
+      "model": "seasonal_24h",
+      "n": 699,
+      "mae": 49.855506896972656
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Huairou",
+      "model": "hist_gradient_boosting",
+      "n": 699,
+      "mae": 45.44776822302541
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Nongzhanguan",
+      "model": "persistence",
+      "n": 690,
+      "mae": 62.29420471191406
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Nongzhanguan",
+      "model": "seasonal_24h",
+      "n": 690,
+      "mae": 62.29420471191406
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Nongzhanguan",
+      "model": "hist_gradient_boosting",
+      "n": 690,
+      "mae": 60.103134902475965
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Shunyi",
+      "model": "persistence",
+      "n": 702,
+      "mae": 59.421653747558594
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Shunyi",
+      "model": "seasonal_24h",
+      "n": 702,
+      "mae": 59.421653747558594
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Shunyi",
+      "model": "hist_gradient_boosting",
+      "n": 702,
+      "mae": 55.93772177541026
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Tiantan",
+      "model": "persistence",
+      "n": 708,
+      "mae": 56.76836013793945
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Tiantan",
+      "model": "seasonal_24h",
+      "n": 708,
+      "mae": 56.76836013793945
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Tiantan",
+      "model": "hist_gradient_boosting",
+      "n": 708,
+      "mae": 56.027916539055475
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Wanliu",
+      "model": "persistence",
+      "n": 707,
+      "mae": 57.780765533447266
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Wanliu",
+      "model": "seasonal_24h",
+      "n": 707,
+      "mae": 57.780765533447266
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Wanliu",
+      "model": "hist_gradient_boosting",
+      "n": 707,
+      "mae": 54.577401323963215
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Wanshouxigong",
+      "model": "persistence",
+      "n": 681,
+      "mae": 60.37151336669922
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Wanshouxigong",
+      "model": "seasonal_24h",
+      "n": 681,
+      "mae": 60.37151336669922
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Wanshouxigong",
+      "model": "hist_gradient_boosting",
+      "n": 681,
+      "mae": 59.28964519677246
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "origin_month",
+      "name": "2015-07",
+      "model": "persistence",
+      "n": 1447,
+      "mae": 34.22943878173828
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "origin_month",
+      "name": "2015-07",
+      "model": "seasonal_24h",
+      "n": 1447,
+      "mae": 34.22943878173828
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "origin_month",
+      "name": "2015-07",
+      "model": "hist_gradient_boosting",
+      "n": 1447,
+      "mae": 28.044236344223336
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "origin_month",
+      "name": "2015-08",
+      "model": "persistence",
+      "n": 1440,
+      "mae": 31.21875
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "origin_month",
+      "name": "2015-08",
+      "model": "seasonal_24h",
+      "n": 1440,
+      "mae": 31.21875
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "origin_month",
+      "name": "2015-08",
+      "model": "hist_gradient_boosting",
+      "n": 1440,
+      "mae": 26.48948776144794
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "origin_month",
+      "name": "2015-09",
+      "model": "persistence",
+      "n": 1374,
+      "mae": 36.15938949584961
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "origin_month",
+      "name": "2015-09",
+      "model": "seasonal_24h",
+      "n": 1374,
+      "mae": 36.15938949584961
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "origin_month",
+      "name": "2015-09",
+      "model": "hist_gradient_boosting",
+      "n": 1374,
+      "mae": 30.701072395051735
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "origin_month",
+      "name": "2015-10",
+      "model": "persistence",
+      "n": 1391,
+      "mae": 48.84040069580078
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "origin_month",
+      "name": "2015-10",
+      "model": "seasonal_24h",
+      "n": 1391,
+      "mae": 48.84040069580078
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "origin_month",
+      "name": "2015-10",
+      "model": "hist_gradient_boosting",
+      "n": 1391,
+      "mae": 43.92667136805321
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "origin_month",
+      "name": "2015-11",
+      "model": "persistence",
+      "n": 1366,
+      "mae": 71.28550720214844
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "origin_month",
+      "name": "2015-11",
+      "model": "seasonal_24h",
+      "n": 1366,
+      "mae": 71.28550720214844
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "origin_month",
+      "name": "2015-11",
+      "model": "hist_gradient_boosting",
+      "n": 1366,
+      "mae": 95.35128829949498
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "origin_month",
+      "name": "2015-12",
+      "model": "persistence",
+      "n": 1399,
+      "mae": 121.52680206298828
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "origin_month",
+      "name": "2015-12",
+      "model": "seasonal_24h",
+      "n": 1399,
+      "mae": 121.52680206298828
+    },
+    {
+      "split": "validation_2015",
+      "horizon_hours": 24,
+      "group": "origin_month",
+      "name": "2015-12",
+      "model": "hist_gradient_boosting",
+      "n": 1399,
+      "mae": 101.95814598840163
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "all",
+      "name": "all",
+      "model": "persistence",
+      "n": 5608,
+      "mae": 22.586483001708984
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "all",
+      "name": "all",
+      "model": "seasonal_24h",
+      "n": 5608,
+      "mae": 36.308311462402344
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "all",
+      "name": "all",
+      "model": "hist_gradient_boosting",
+      "n": 5608,
+      "mae": 19.67569823238385
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "pm25",
+      "name": "severe_ge150",
+      "model": "persistence",
+      "n": 155,
+      "mae": 64.04515838623047
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "pm25",
+      "name": "severe_ge150",
+      "model": "seasonal_24h",
+      "n": 155,
+      "mae": 100.1225814819336
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "pm25",
+      "name": "severe_ge150",
+      "model": "hist_gradient_boosting",
+      "n": 155,
+      "mae": 86.35429774653439
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "pm25",
+      "name": "below150",
+      "model": "persistence",
+      "n": 5453,
+      "mae": 21.408031463623047
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "pm25",
+      "name": "below150",
+      "model": "seasonal_24h",
+      "n": 5453,
+      "mae": 34.494407653808594
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "pm25",
+      "name": "below150",
+      "model": "hist_gradient_boosting",
+      "n": 5453,
+      "mae": 17.780377688702696
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Aotizhongxin",
+      "model": "persistence",
+      "n": 471,
+      "mae": 23.479829788208008
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Aotizhongxin",
+      "model": "seasonal_24h",
+      "n": 471,
+      "mae": 36.475582122802734
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Aotizhongxin",
+      "model": "hist_gradient_boosting",
+      "n": 471,
+      "mae": 19.809715332197264
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Changping",
+      "model": "persistence",
+      "n": 475,
+      "mae": 18.711578369140625
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Changping",
+      "model": "seasonal_24h",
+      "n": 475,
+      "mae": 32.77263259887695
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Changping",
+      "model": "hist_gradient_boosting",
+      "n": 475,
+      "mae": 17.41808374860111
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Dingling",
+      "model": "persistence",
+      "n": 469,
+      "mae": 18.901918411254883
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Dingling",
+      "model": "seasonal_24h",
+      "n": 469,
+      "mae": 34.66311264038086
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Dingling",
+      "model": "hist_gradient_boosting",
+      "n": 469,
+      "mae": 18.187949832274782
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Dongsi",
+      "model": "persistence",
+      "n": 441,
+      "mae": 23.585033416748047
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Dongsi",
+      "model": "seasonal_24h",
+      "n": 441,
+      "mae": 39.054420471191406
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Dongsi",
+      "model": "hist_gradient_boosting",
+      "n": 441,
+      "mae": 20.86838339864553
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Guanyuan",
+      "model": "persistence",
+      "n": 466,
+      "mae": 24.78540802001953
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Guanyuan",
+      "model": "seasonal_24h",
+      "n": 466,
+      "mae": 38.51502227783203
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Guanyuan",
+      "model": "hist_gradient_boosting",
+      "n": 466,
+      "mae": 20.547894883124222
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Gucheng",
+      "model": "persistence",
+      "n": 472,
+      "mae": 24.400423049926758
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Gucheng",
+      "model": "seasonal_24h",
+      "n": 472,
+      "mae": 37.684322357177734
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Gucheng",
+      "model": "hist_gradient_boosting",
+      "n": 472,
+      "mae": 20.48172211676313
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Huairou",
+      "model": "persistence",
+      "n": 474,
+      "mae": 20.40506362915039
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Huairou",
+      "model": "seasonal_24h",
+      "n": 474,
+      "mae": 33.95147705078125
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Huairou",
+      "model": "hist_gradient_boosting",
+      "n": 474,
+      "mae": 18.071175657685394
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Nongzhanguan",
+      "model": "persistence",
+      "n": 479,
+      "mae": 22.983299255371094
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Nongzhanguan",
+      "model": "seasonal_24h",
+      "n": 479,
+      "mae": 36.93110656738281
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Nongzhanguan",
+      "model": "hist_gradient_boosting",
+      "n": 479,
+      "mae": 19.520614104183874
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Shunyi",
+      "model": "persistence",
+      "n": 458,
+      "mae": 22.334060668945312
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Shunyi",
+      "model": "seasonal_24h",
+      "n": 458,
+      "mae": 35.79257583618164
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Shunyi",
+      "model": "hist_gradient_boosting",
+      "n": 458,
+      "mae": 19.09581125736563
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Tiantan",
+      "model": "persistence",
+      "n": 472,
+      "mae": 23.7139835357666
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Tiantan",
+      "model": "seasonal_24h",
+      "n": 472,
+      "mae": 36.83686447143555
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Tiantan",
+      "model": "hist_gradient_boosting",
+      "n": 472,
+      "mae": 20.478783622308953
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Wanliu",
+      "model": "persistence",
+      "n": 480,
+      "mae": 23.22916603088379
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Wanliu",
+      "model": "seasonal_24h",
+      "n": 480,
+      "mae": 36.775001525878906
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Wanliu",
+      "model": "hist_gradient_boosting",
+      "n": 480,
+      "mae": 20.46573816179727
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Wanshouxigong",
+      "model": "persistence",
+      "n": 451,
+      "mae": 24.682926177978516
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Wanshouxigong",
+      "model": "seasonal_24h",
+      "n": 451,
+      "mae": 36.452327728271484
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "station",
+      "name": "Wanshouxigong",
+      "model": "hist_gradient_boosting",
+      "n": 451,
+      "mae": 21.308247049795202
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "origin_month",
+      "name": "2016-05",
+      "model": "persistence",
+      "n": 1415,
+      "mae": 24.55406379699707
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "origin_month",
+      "name": "2016-05",
+      "model": "seasonal_24h",
+      "n": 1415,
+      "mae": 40.27985763549805
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "origin_month",
+      "name": "2016-05",
+      "model": "hist_gradient_boosting",
+      "n": 1415,
+      "mae": 21.174406663195278
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "origin_month",
+      "name": "2016-06",
+      "model": "persistence",
+      "n": 1380,
+      "mae": 22.258695602416992
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "origin_month",
+      "name": "2016-06",
+      "model": "seasonal_24h",
+      "n": 1380,
+      "mae": 34.88333511352539
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "origin_month",
+      "name": "2016-06",
+      "model": "hist_gradient_boosting",
+      "n": 1380,
+      "mae": 19.162762698240343
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "origin_month",
+      "name": "2016-07",
+      "model": "persistence",
+      "n": 1404,
+      "mae": 26.317663192749023
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "origin_month",
+      "name": "2016-07",
+      "model": "seasonal_24h",
+      "n": 1404,
+      "mae": 40.16453170776367
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "origin_month",
+      "name": "2016-07",
+      "model": "hist_gradient_boosting",
+      "n": 1404,
+      "mae": 23.281271804227643
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "origin_month",
+      "name": "2016-08",
+      "model": "persistence",
+      "n": 1409,
+      "mae": 17.213626861572266
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "origin_month",
+      "name": "2016-08",
+      "model": "seasonal_24h",
+      "n": 1409,
+      "mae": 29.87295913696289
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 6,
+      "group": "origin_month",
+      "name": "2016-08",
+      "model": "hist_gradient_boosting",
+      "n": 1409,
+      "mae": 15.08020732581976
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "all",
+      "name": "all",
+      "model": "persistence",
+      "n": 5608,
+      "mae": 36.05706024169922
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "all",
+      "name": "all",
+      "model": "seasonal_24h",
+      "n": 5608,
+      "mae": 36.05706024169922
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "all",
+      "name": "all",
+      "model": "hist_gradient_boosting",
+      "n": 5608,
+      "mae": 28.52388301970597
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "pm25",
+      "name": "severe_ge150",
+      "model": "persistence",
+      "n": 130,
+      "mae": 108.69999694824219
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "pm25",
+      "name": "severe_ge150",
+      "model": "seasonal_24h",
+      "n": 130,
+      "mae": 108.69999694824219
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "pm25",
+      "name": "severe_ge150",
+      "model": "hist_gradient_boosting",
+      "n": 130,
+      "mae": 120.13490458264084
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "pm25",
+      "name": "below150",
+      "model": "persistence",
+      "n": 5478,
+      "mae": 34.33314895629883
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "pm25",
+      "name": "below150",
+      "model": "seasonal_24h",
+      "n": 5478,
+      "mae": 34.33314895629883
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "pm25",
+      "name": "below150",
+      "model": "hist_gradient_boosting",
+      "n": 5478,
+      "mae": 26.349835410508902
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Aotizhongxin",
+      "model": "persistence",
+      "n": 471,
+      "mae": 36.44798278808594
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Aotizhongxin",
+      "model": "seasonal_24h",
+      "n": 471,
+      "mae": 36.44798278808594
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Aotizhongxin",
+      "model": "hist_gradient_boosting",
+      "n": 471,
+      "mae": 28.732571535574404
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Changping",
+      "model": "persistence",
+      "n": 475,
+      "mae": 31.79157829284668
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Changping",
+      "model": "seasonal_24h",
+      "n": 475,
+      "mae": 31.79157829284668
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Changping",
+      "model": "hist_gradient_boosting",
+      "n": 475,
+      "mae": 25.50798934034035
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Dingling",
+      "model": "persistence",
+      "n": 469,
+      "mae": 34.05117416381836
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Dingling",
+      "model": "seasonal_24h",
+      "n": 469,
+      "mae": 34.05117416381836
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Dingling",
+      "model": "hist_gradient_boosting",
+      "n": 469,
+      "mae": 27.122749875288665
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Dongsi",
+      "model": "persistence",
+      "n": 441,
+      "mae": 38.866214752197266
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Dongsi",
+      "model": "seasonal_24h",
+      "n": 441,
+      "mae": 38.866214752197266
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Dongsi",
+      "model": "hist_gradient_boosting",
+      "n": 441,
+      "mae": 30.180715116742782
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Guanyuan",
+      "model": "persistence",
+      "n": 466,
+      "mae": 38.8218879699707
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Guanyuan",
+      "model": "seasonal_24h",
+      "n": 466,
+      "mae": 38.8218879699707
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Guanyuan",
+      "model": "hist_gradient_boosting",
+      "n": 466,
+      "mae": 30.365737536095747
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Gucheng",
+      "model": "persistence",
+      "n": 472,
+      "mae": 37.330509185791016
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Gucheng",
+      "model": "seasonal_24h",
+      "n": 472,
+      "mae": 37.330509185791016
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Gucheng",
+      "model": "hist_gradient_boosting",
+      "n": 472,
+      "mae": 28.655470230837526
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Huairou",
+      "model": "persistence",
+      "n": 474,
+      "mae": 33.31434631347656
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Huairou",
+      "model": "seasonal_24h",
+      "n": 474,
+      "mae": 33.31434631347656
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Huairou",
+      "model": "hist_gradient_boosting",
+      "n": 474,
+      "mae": 25.79259113758631
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Nongzhanguan",
+      "model": "persistence",
+      "n": 479,
+      "mae": 37.098121643066406
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Nongzhanguan",
+      "model": "seasonal_24h",
+      "n": 479,
+      "mae": 37.098121643066406
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Nongzhanguan",
+      "model": "hist_gradient_boosting",
+      "n": 479,
+      "mae": 29.347506188266387
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Shunyi",
+      "model": "persistence",
+      "n": 458,
+      "mae": 35.46943283081055
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Shunyi",
+      "model": "seasonal_24h",
+      "n": 458,
+      "mae": 35.46943283081055
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Shunyi",
+      "model": "hist_gradient_boosting",
+      "n": 458,
+      "mae": 29.02302792531054
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Tiantan",
+      "model": "persistence",
+      "n": 472,
+      "mae": 36.158897399902344
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Tiantan",
+      "model": "seasonal_24h",
+      "n": 472,
+      "mae": 36.158897399902344
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Tiantan",
+      "model": "hist_gradient_boosting",
+      "n": 472,
+      "mae": 28.290046319801167
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Wanliu",
+      "model": "persistence",
+      "n": 480,
+      "mae": 36.33541488647461
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Wanliu",
+      "model": "seasonal_24h",
+      "n": 480,
+      "mae": 36.33541488647461
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Wanliu",
+      "model": "hist_gradient_boosting",
+      "n": 480,
+      "mae": 29.749664005396927
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Wanshouxigong",
+      "model": "persistence",
+      "n": 451,
+      "mae": 37.26164245605469
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Wanshouxigong",
+      "model": "seasonal_24h",
+      "n": 451,
+      "mae": 37.26164245605469
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "station",
+      "name": "Wanshouxigong",
+      "model": "hist_gradient_boosting",
+      "n": 451,
+      "mae": 29.707512432593276
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "origin_month",
+      "name": "2016-05",
+      "model": "persistence",
+      "n": 1415,
+      "mae": 39.98869323730469
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "origin_month",
+      "name": "2016-05",
+      "model": "seasonal_24h",
+      "n": 1415,
+      "mae": 39.98869323730469
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "origin_month",
+      "name": "2016-05",
+      "model": "hist_gradient_boosting",
+      "n": 1415,
+      "mae": 28.835477831087
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "origin_month",
+      "name": "2016-06",
+      "model": "persistence",
+      "n": 1380,
+      "mae": 35.261592864990234
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "origin_month",
+      "name": "2016-06",
+      "model": "seasonal_24h",
+      "n": 1380,
+      "mae": 35.261592864990234
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "origin_month",
+      "name": "2016-06",
+      "model": "hist_gradient_boosting",
+      "n": 1380,
+      "mae": 29.411791893022862
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "origin_month",
+      "name": "2016-07",
+      "model": "persistence",
+      "n": 1404,
+      "mae": 39.57763671875
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "origin_month",
+      "name": "2016-07",
+      "model": "seasonal_24h",
+      "n": 1404,
+      "mae": 39.57763671875
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "origin_month",
+      "name": "2016-07",
+      "model": "hist_gradient_boosting",
+      "n": 1404,
+      "mae": 32.12662580771758
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "origin_month",
+      "name": "2016-08",
+      "model": "persistence",
+      "n": 1409,
+      "mae": 29.379701614379883
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "origin_month",
+      "name": "2016-08",
+      "model": "seasonal_24h",
+      "n": 1409,
+      "mae": 29.379701614379883
+    },
+    {
+      "split": "audit_2016",
+      "horizon_hours": 24,
+      "group": "origin_month",
+      "name": "2016-08",
+      "model": "hist_gradient_boosting",
+      "n": 1409,
+      "mae": 23.75136933791053
+    }
+  ]
+}

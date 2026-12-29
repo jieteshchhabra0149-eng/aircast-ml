@@ -1,0 +1,27 @@
+AI-assisted preprocessing regression verification
+Baseline: 405e159fee2ebb06f04c1b2b805076b0ee870285
+Python 3.12; NumPy 2.3.5, pandas 2.2.3, scikit-learn 1.8.0.
+Reproduced pre-fix: setting 24 hours of training TEMP to +inf caused
+RuntimeWarnings (invalid value in subtract) and a bare AssertionError.
+
+$ python -m unittest discover -s tests -p test_input_integrity.py -v
+test_ambiguous_timestamps_rejected ... ok
+test_empty_and_all_missing_features_rejected ... ok
+test_hour_gap_equal_explicit_missing ... ok
+test_infinite_readings_equal_explicit_missing ... ok
+test_missing_or_ambiguous_column_rejected ... ok
+Ran 5 tests; OK
+
+Prior calibration test functions (5, invoked directly without pytest): all passed.
+Prior temporal audit unittest discovery (8): all passed.
+Full neural/benchmark test suite not run: torch unavailable on this machine.
+
+$ python -m aircast.input_integrity_check
+Archive SHA256: b04da438b2f331ac0ffd45aebdfec0d20d2367feb5f6948c4b1f7ce1191e33c4
+Stations: 12 historical rows before heldout: 368640
+Train, validation, calibration sample counts: [39236, 8417, 11195]
+All pre-test feature values, training target statistics and pre-test labels exactly identical to baseline
+Infinite counts: {'PM2.5': 0, 'PM10': 0, 'SO2': 0, 'NO2': 0, 'CO': 0, 'O3': 0, 'TEMP': 0, 'PRES': 0, 'DEWP': 0, 'RAIN': 0, 'WSPM': 0}
+Negative pollution counts: {'PM2.5': 0, 'PM10': 0, 'SO2': 0, 'NO2': 0, 'CO': 0, 'O3': 0}
+Exit code 0. Genuine final-test observations were replaced with constants
+before either preprocessing call; no held-out forecasts or model tuning.

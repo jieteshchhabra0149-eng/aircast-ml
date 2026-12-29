@@ -21,6 +21,7 @@ import torch
 from torch import nn
 from threadpoolctl import threadpool_limits
 
+from .output import reserve_run_directory
 from .data import Dataset, Samples, HORIZONS, get_archive, read_stations, prepare
 from .gru_model import GRUForecaster
 from .transformer_model import TransformerForecaster
@@ -105,16 +106,17 @@ def train_nn(factory,d,epochs,seed,batch_size):
 
 
 def run(args):
+    # Never overwrite a recorded or previous run, even if fitting fails.
+    out = reserve_run_directory(args.out)
     torch.set_num_threads(args.threads)
     torch.manual_seed(args.seed)
     np.random.seed(args.seed)
     with threadpool_limits(limits=args.threads):
-        return _run(args)
+        return _run(args, out)
 
 
-def _run(args):
+def _run(args, out):
     d=prepare(read_stations(get_archive(Path(args.archive))),stride=args.stride)
-    out=Path(args.out); out.mkdir(parents=True,exist_ok=True)
     print("sample counts:",d.audit["sample_counts"],flush=True)
     pred={}; meta={}; curves={}
     test_keys=("validation","calibration","test")
